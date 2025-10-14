@@ -1,0 +1,17 @@
+Name: demo-gateway
+Host: 127.0.0.1
+Port: 8888
+Upstreams:
+  - Grpc:
+      Target: 127.0.0.1:8080
+    # protoset mode
+    ProtoSets:
+      - pd/demo.pb
+    # Mappings can also be written in proto options
+    Mappings:
+      - Method: get
+        Path: /getdemodetail
+        RpcPath: demo.demo/GetDemoDetail
+      - Method: get
+        Path: /getdemoList
+        RpcPath: demo.demo/GetDemoList   
