@@ -12,3 +12,8 @@ step2 啟動監聽gateway (須先啟用grpc)
 ```
 go run gateway/gateway.go
 ```
+
+step3 grpc和gateway 都啟用，curl來呼叫api
+```
+curl -i "http://127.0.0.1:8888/getdemodetail?tid=\4"
+```
