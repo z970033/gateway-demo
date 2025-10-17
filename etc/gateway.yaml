@@ -1,17 +1,33 @@
 Name: demo-gateway
 Host: 127.0.0.1
 Port: 8888
+
+# 添加以下配置來關閉統計日誌
+Log:
+  Stat: false
+
+# 健康檢查配置
+DevServer:
+    Enabled: true
+    Port: 8083
+    HealthPath: /ping
+
+# 定義 Gateway 要轉發的 gRPC 服務清單
 Upstreams:
+  # 定義一個 gRPC 服務來源
   - Grpc:
-      Target: 127.0.0.1:8080
-    # protoset mode
+      Target: 127.0.0.1:8081
+    # 會依據這些定義檔了解 service 與 message 結構
     ProtoSets:
       - pd/demo.pb
-    # Mappings can also be written in proto options
+    # 定義 HTTP 請求如何對應到 gRPC 方法
     Mappings:
+      # Method: HTTP 請求方法（get/post/...）
+      # Path: Gateway 提供的 HTTP 路徑
+      # RpcPath: 對應到的 gRPC Service/Method
       - Method: get
         Path: /getdemodetail
         RpcPath: demo.demo/GetDemoDetail
       - Method: get
         Path: /getdemoList
-        RpcPath: demo.demo/GetDemoList   
+        RpcPath: demo.demo/GetDemoList
