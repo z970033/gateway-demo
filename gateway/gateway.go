@@ -22,7 +22,7 @@ func main() {
 	flag.Parse()
 
 	var c gateway.GatewayConf
-	conf.MustLoad(*configFile, &c)
+	conf.MustLoad(*configFile, &c, conf.UseEnv())
 
 	// 先攔截是否有rpc錯誤
 	httpx.SetErrorHandlerCtx(func(_ context.Context, err error) (int, any) {

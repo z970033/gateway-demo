@@ -1,27 +1,27 @@
 
-Ò
-proto/demo.protodemo"(
+ß
+proto/back.protoback"(
 GetDemoDetailRequest
 tid (Rtid";
 GetDemoDetailResponse"
-data (2.demo.DemoDataRdata"ž
+data (2.back.DemoDataRdata"ž
 
 DemoData/
-title (2.demo.DemoData.TitleEntryRtitle?
-use_picture (2.demo.DemoData.UsePictureEntryR
+title (2.back.DemoData.TitleEntryRtitle?
+use_picture (2.back.DemoData.UsePictureEntryR
 usePicture5
-content (2.demo.DemoData.ContentEntryRcontent/
-image (2.demo.DemoData.ImageEntryRimage,
-open (2.demo.DemoData.OpenEntryRopenB
-window_width (2.demo.DemoData.WindowWidthEntryRwindowWidthE
-window_height (2 .demo.DemoData.WindowHeightEntryRwindowHeight>
+content (2.back.DemoData.ContentEntryRcontent/
+image (2.back.DemoData.ImageEntryRimage,
+open (2.back.DemoData.OpenEntryRopenB
+window_width (2.back.DemoData.WindowWidthEntryRwindowWidthE
+window_height (2 .back.DemoData.WindowHeightEntryRwindowHeight>
 
-recurrence (2.demo.DemoData.RecurrenceEntryR
+recurrence (2.back.DemoData.RecurrenceEntryR
 recurrence/
-color	 (2.demo.DemoData.ColorEntryRcolorA
+color	 (2.back.DemoData.ColorEntryRcolorA
 opportunity
- (2.demo.DemoData.OpportunityEntryRopportunity/
-place (2.demo.DemoData.PlaceEntryRplace8
+ (2.back.DemoData.OpportunityEntryRopportunity/
+place (2.back.DemoData.PlaceEntryRplace8
 
 TitleEntry
 key (	Rkey
@@ -61,10 +61,10 @@ PlaceEntry
 value (	Rvalue:8"
 GetDemoListRequest"@
 GetDemoListResponse)
-data (2.demo.GetDemoListDataRdata"9
+data (2.back.GetDemoListDataRdata"9
 GetDemoListData
 tid (Rtid
 title (	Rtitle2”
-demoH
-GetDemoDetail.demo.GetDemoDetailRequest.demo.GetDemoDetailResponseB
-GetDemoList.demo.GetDemoListRequest.demo.GetDemoListResponsebproto3
+DemoH
+GetDemoDetail.back.GetDemoDetailRequest.back.GetDemoDetailResponseB
+GetDemoList.back.GetDemoListRequest.back.GetDemoListResponseBZ	./pb/backbproto3
