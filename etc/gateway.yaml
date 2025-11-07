@@ -19,7 +19,7 @@ Upstreams:
       Target: 127.0.0.1:8081
     # 會依據這些定義檔了解 service 與 message 結構
     ProtoSets:
-      - pb/demo/ctlag.pb
+      - pb/demo/demo_ctlag.pb
     # 定義 HTTP 請求如何對應到 gRPC 方法
     Mappings:
       # Method: HTTP 請求方法（get/post/...）
@@ -27,7 +27,7 @@ Upstreams:
       # RpcPath: 對應到的 gRPC Service/Method
       - Method: get
         Path: /getdemodetail
-        RpcPath: ctlag.Demo/GetDemoDetail
+        RpcPath: demo.ctlag.Demo/GetDemoDetail
       - Method: get
         Path: /getdemoList
-        RpcPath: ctlag.Demo/GetDemoList
+        RpcPath: demo.ctlag.Demo/GetDemoList
