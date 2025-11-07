@@ -3,7 +3,7 @@
 // rpc直接套好統一回傳格式
 syntax = "proto3";
 
-package demo.ctlag; // ✅ proto package（建議與 RPC 服務同名）
+package demo_ctlag; // ✅ proto package（建議與 RPC 服務同名）
 
 option go_package = "./pb/demo/ctlag"; // ✅ 指定 Go 套件路徑
 
@@ -14,7 +14,7 @@ message GetDemoDetailRequest {
 
 // 取得getdemo 詳細設定 - 主回傳
 message GetDemoDetailResponse {
-  repeated DemoData data = 4; // Data回傳
+  repeated DemoData data = 1; // Data回傳
 }
 
 // 取得getdemo  詳細設定 - Data回傳
@@ -37,7 +37,7 @@ message GetDemoListRequest {}
 
 // 取得getdemo 列表 - 主回傳
 message GetDemoListResponse {
-  repeated GetDemoListData data = 4; // Data回傳
+  repeated GetDemoListData data = 1; // Data回傳
 }
 
 // 取得getdemo 列表 - Data回傳
