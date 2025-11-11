@@ -1,5 +1,5 @@
 
-Ü
+ã
 proto/demo/demo_ctlag.proto
 demo_ctlag"(
 GetDemoDetailRequest
@@ -65,7 +65,7 @@ PlaceEntry
 data (2.demo_ctlag.GetDemoListDataRdata"9
 GetDemoListData
 tid (Rtid
-title (	Rtitle2¬
-DemoT
+title (	Rtitle2³
+DemoServiceT
 GetDemoDetail .demo_ctlag.GetDemoDetailRequest!.demo_ctlag.GetDemoDetailResponseN
 GetDemoList.demo_ctlag.GetDemoListRequest.demo_ctlag.GetDemoListResponseBZ./pb/demo/ctlagbproto3
