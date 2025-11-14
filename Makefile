@@ -1,4 +1,4 @@
-.PHONY: init pb
+.PHONY: init pb deleteDemo
 
 # === 設定區 ===
 protoPath ?=
@@ -37,6 +37,17 @@ pb:
 	protoc --descriptor_set_out=$$desc_file $(protoPath); \
 	echo "\033[1;32m✅ $$desc_file 生成完成\033[0m";
 
+deleteDemo:
+	@rm -rf pb/demo; \
+	rm -rf proto/demo; \
+	file="etc/gateway.yaml"; \
+	sed -i "" "s#127.0.0.1:8081#{對應微服務的hosh:port}#g" "$$file"; \
+	sed -i "" "s#pb/demo/demo_ctlag.pb#{新的pb檔}#g" "$$file"; \
+	sed -i "" "s#demo_ctlag.DemoService/GetDemoDetail#{pb檔的package}.{service}/{rpc}#g" "$$file"; \
+	sed -i "" "s#/getdemodetail#/{服務}/{路由}#g" "$$file"; \
+	sed -i "" "/- Method: get/{N;N;/Path: \/getdemoList/d;}" "$$file"; \
+	sed -i "" "s#Method: get#Method: {請求方式}#g" "$$file"; \
+
 help:
 	@echo ""
 	@echo "\033[1;36m📘 gateway服務 生成說明\033[0m"
@@ -45,6 +56,9 @@ help:
 	@echo "      將 go.mod 及專案內所有檔案的 module 替換成指定名稱"
 	@echo ""
 	@echo "\033[1;33m  make pb protoPath=<proto_path>\033[0m"
+	@echo ""
+	@echo "\033[1;33m  make deleteDemo\033[0m"
+	@echo "      刪除 demo 相關 proto、pb、gateway 設定與路由"
 	@echo ""
 	@echo "\033[1;36m🔧 參數：\033[0m"
 	@echo "  \033[1;33mname\033[0m          新 module 名稱，用於 init 指令替換整個專案 module"
@@ -58,5 +72,5 @@ help:
 	@echo "\033[1;36m📌 範例：\033[0m"
 	@echo "  \033[1;33mmake init name=newName\033[0m"
 	@echo "  \033[1;33mmake pb protoPath=proto/demo/demo_ctlag.proto\033[0m"
+	@echo "  \033[1;33mmake deleteDemo\033[0m"
 	@echo ""
-
