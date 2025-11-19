@@ -1,6 +1,6 @@
 
-ã
-proto/demo/demo_ctlag.proto
+é
+!proto/demo_ctlag/demo_ctlag.proto
 demo_ctlag"(
 GetDemoDetailRequest
 tid (Rtid"A
