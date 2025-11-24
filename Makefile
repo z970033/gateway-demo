@@ -21,7 +21,7 @@ init:
 
 pb:
 	@if [ -z "$(protoPath)" ]; then \
-		echo "\033[1;33m❌ 請加上 protoPath 參數，例如：make $(1) protoPath=proto/demo/demo_ctlag.proto\033[0m"; \
+		echo "\033[1;33m❌ 請加上 protoPath 參數，例如：make $(1) protoPath=proto/demo_ctlag/demo_ctlag.proto\033[0m"; \
 		exit 1; \
 	fi; \
 	if [ ! -f "$(protoPath)" ]; then \
@@ -38,11 +38,11 @@ pb:
 	echo "\033[1;32m✅ $$desc_file 生成完成\033[0m";
 
 deleteDemo:
-	@rm -rf pb/demo; \
-	rm -rf proto/demo; \
+	@rm -rf pb/demo_ctlag; \
+	rm -rf proto/demo_ctlag; \
 	file="etc/gateway.yaml"; \
 	sed -i "" "s#127.0.0.1:8081#{對應微服務的hosh:port}#g" "$$file"; \
-	sed -i "" "s#pb/demo/demo_ctlag.pb#{新的pb檔}#g" "$$file"; \
+	sed -i "" "s#pb/demo_ctlag/demo_ctlag.pb#{新的pb檔}#g" "$$file"; \
 	sed -i "" "s#demo_ctlag.DemoService/GetDemoDetail#{pb檔的package}.{service}/{rpc}#g" "$$file"; \
 	sed -i "" "s#/getdemodetail#/{服務}/{路由}#g" "$$file"; \
 	sed -i "" "/- Method: get/{N;N;/Path: \/getdemoList/d;}" "$$file"; \
@@ -63,14 +63,14 @@ help:
 	@echo "\033[1;36m🔧 參數：\033[0m"
 	@echo "  \033[1;33mname\033[0m          新 module 名稱，用於 init 指令替換整個專案 module"
 	@echo "  \033[1;33mprotoPath\033[0m     指定要生成 descriptor 的 proto 檔案完整路徑"
-	@echo "                例如 proto/demo/demo_ctlag.proto"
+	@echo "                例如 proto/demo_ctlag/demo_ctlag.proto"
 	@echo ""
 	@echo "\033[1;36m📦 生成結果：\033[0m"
 	@echo "  對應的 descriptor 檔案會生成到 \033[1;33mpb/<對應子目錄>/\033[0m"
-	@echo "  例如 proto/demo/demo_ctlag.proto -> pb/demo/demo_ctlag.pb"
+	@echo "  例如 proto/demo_ctlag/demo_ctlag.proto -> pb/demo_ctlag/demo_ctlag.pb"
 	@echo ""
 	@echo "\033[1;36m📌 範例：\033[0m"
 	@echo "  \033[1;33mmake init name=newName\033[0m"
-	@echo "  \033[1;33mmake pb protoPath=proto/demo/demo_ctlag.proto\033[0m"
+	@echo "  \033[1;33mmake pb protoPath=proto/demo_ctlag/demo_ctlag.proto\033[0m"
 	@echo "  \033[1;33mmake deleteDemo\033[0m"
 	@echo ""
