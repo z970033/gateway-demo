@@ -76,7 +76,12 @@ func main() {
 func headerProcessor(header http.Header) []string {
 	var mdPairs []string
 
-	mdPairs = append(mdPairs, "x-from:gateway")
+	// 替換成你要建立的  gateway 端口
+	mdPairs = append(
+		mdPairs,
+		"x-from:gateway",
+		"x-gw-soure:ctl", // 替換成你要建立的  gateway 端口
+	)
 
 	// 搬 HTTP header
 	for k, vals := range header {
