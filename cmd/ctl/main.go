@@ -5,8 +5,9 @@ import (
 	"flag"
 	"fmt"
 	"gateway-demo/middleware"
+	"gateway-demo/pkg/cmdx"
+	"gateway-demo/pkg/env"
 	"net/http"
-	"runtime/debug"
 	"strings"
 
 	"github.com/zeromicro/go-zero/core/conf"
@@ -16,9 +17,16 @@ import (
 	"google.golang.org/grpc/status"
 )
 
-var configFile = flag.String("f", "etc/gateway.yaml", "config file")
-
 func main() {
+	// 初始化環境
+	env.Init()
+
+	// 自動依環境拼 config 路徑
+	defaultConfig := fmt.Sprintf("etc/%s/%s.yaml", env.Get(), cmdx.GetSource())
+
+	// 仍允許 -f 覆蓋
+	configFile := flag.String("f", defaultConfig, "config file")
+
 	flag.Parse()
 
 	var c gateway.GatewayConf
@@ -67,7 +75,7 @@ func main() {
 	// 最後統一包裝回傳 {status:"...", code:"...", message:"...", data: ...}
 	gw.Use(middleware.WrapResponse)
 
-	fmt.Printf("Starting gateway server at %s:%d (go-zero %s)...\n", c.Host, c.Port, getGoZeroVersion())
+	fmt.Printf("Starting gateway server at %s:%d (go-zero %s)...\n", c.Host, c.Port, cmdx.GetGoZeroVersion())
 
 	gw.Start()
 }
@@ -76,11 +84,13 @@ func main() {
 func headerProcessor(header http.Header) []string {
 	var mdPairs []string
 
-	// 替換成你要建立的  gateway 端口
+	// 傳送 gateway 端口
+	headerSoure := fmt.Sprintf("x-gw-soure:%s", cmdx.GetSource())
+
 	mdPairs = append(
 		mdPairs,
 		"x-from:gateway",
-		"x-gw-soure:ctl", // 替換成你要建立的  gateway 端口
+		headerSoure,
 	)
 
 	// 搬 HTTP header
@@ -97,17 +107,4 @@ func headerProcessor(header http.Header) []string {
 	}
 
 	return mdPairs
-}
-
-// 取得當前 go-zero 版本
-func getGoZeroVersion() string {
-	if info, ok := debug.ReadBuildInfo(); ok {
-		for _, dep := range info.Deps {
-			if dep.Path == "github.com/zeromicro/go-zero" {
-				return dep.Version
-			}
-		}
-	}
-
-	return "unknown"
 }
