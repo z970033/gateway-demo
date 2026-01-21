@@ -2,6 +2,9 @@ Name: demo-gateway
 Host: 127.0.0.1
 Port: 8888
 
+# Gateway HTTP Timeout(10分)
+Timeout: 600000
+
 # 添加以下配置來關閉統計日誌
 Log:
   Stat: false
@@ -17,6 +20,8 @@ Upstreams:
   # 定義一個 gRPC 服務來源
   - Grpc:
       Target: 127.0.0.1:8081
+      # Gateway -> gRPC Timeout
+      Timeout: 600000
     # 會依據這些定義檔了解 service 與 message 結構
     ProtoSets:
       - pb/demo_ctl/demo_ctl.pb
