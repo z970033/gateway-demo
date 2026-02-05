@@ -39,11 +39,11 @@ pb:
 	echo "\033[1;32m✅ $$desc_file 生成完成\033[0m";
 
 deleteDemo:
-	@rm -rf pb/demo_ctl; \
-	rm -rf proto/demo_ctl; \
+	@rm -rf pb/grpc_demo; \
+	rm -rf proto/grpc_demo; \
 	file="etc/local/ctl.yaml"; \
 	sed -i "" "s#127.0.0.1:8081#{對應微服務的hosh:port}#g" "$$file"; \
-	sed -i "" "s#pb/demo_ctl/demo_ctl.pb#{新的pb檔}#g" "$$file"; \
+	sed -i "" "s#pb/grpc_demo/demo_ctl/demo_ctl.pb#{新的pb檔}#g" "$$file"; \
 	sed -i "" "s#demo_ctl.DemoService/GetDemoDetail#{pb檔的package}.{service}/{rpc}#g" "$$file"; \
 	sed -i "" "s#/getdemodetail#/{服務}/{路由}#g" "$$file"; \
 	sed -i "" "/- Method: get/{N;N;/Path: \/getdemoList/d;}" "$$file"; \
