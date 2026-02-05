@@ -1,6 +1,6 @@
 
-¿
-proto/demo_ctl/demo_ctl.protodemo_ctl"(
+É
+'proto/grpc_demo/demo_ctl/demo_ctl.protodemo_ctl"(
 GetDemoDetailRequest
 tid (Rtid"?
 GetDemoDetailResponse&

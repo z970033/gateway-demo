@@ -24,7 +24,7 @@ Upstreams:
       Timeout: 600000
     # 會依據這些定義檔了解 service 與 message 結構
     ProtoSets:
-      - pb/demo_ctl/demo_ctl.pb
+      - pb/grpc_demo/demo_ctl/demo_ctl.pb
     # 定義 HTTP 請求如何對應到 gRPC 方法
     Mappings:
       # Method: HTTP 請求方法（get/post/...）
