@@ -119,7 +119,7 @@ github.com/google/gofuzz/bytesource
 # github.com/google/uuid v1.6.0
 ## explicit
 github.com/google/uuid
-# github.com/grafana/pyroscope-go v1.2.4
+# github.com/grafana/pyroscope-go v1.2.7
 ## explicit; go 1.17
 github.com/grafana/pyroscope-go
 github.com/grafana/pyroscope-go/internal/flameql
@@ -127,7 +127,7 @@ github.com/grafana/pyroscope-go/internal/pprof
 github.com/grafana/pyroscope-go/internal/sortedmap
 github.com/grafana/pyroscope-go/upstream
 github.com/grafana/pyroscope-go/upstream/remote
-# github.com/grafana/pyroscope-go/godeltaprof v0.1.8
+# github.com/grafana/pyroscope-go/godeltaprof v0.1.9
 ## explicit; go 1.18
 github.com/grafana/pyroscope-go/godeltaprof
 github.com/grafana/pyroscope-go/godeltaprof/internal/pprof
@@ -221,17 +221,22 @@ github.com/prometheus/common/model
 github.com/prometheus/procfs
 github.com/prometheus/procfs/internal/fs
 github.com/prometheus/procfs/internal/util
-# github.com/redis/go-redis/v9 v9.12.1
+# github.com/redis/go-redis/v9 v9.17.2
 ## explicit; go 1.18
 github.com/redis/go-redis/v9
 github.com/redis/go-redis/v9/auth
 github.com/redis/go-redis/v9/internal
+github.com/redis/go-redis/v9/internal/auth/streaming
 github.com/redis/go-redis/v9/internal/hashtag
 github.com/redis/go-redis/v9/internal/hscan
+github.com/redis/go-redis/v9/internal/interfaces
+github.com/redis/go-redis/v9/internal/maintnotifications/logs
 github.com/redis/go-redis/v9/internal/pool
 github.com/redis/go-redis/v9/internal/proto
 github.com/redis/go-redis/v9/internal/rand
 github.com/redis/go-redis/v9/internal/util
+github.com/redis/go-redis/v9/maintnotifications
+github.com/redis/go-redis/v9/push
 # github.com/spaolacci/murmur3 v1.1.0
 ## explicit
 github.com/spaolacci/murmur3
@@ -248,7 +253,7 @@ github.com/spiffe/go-spiffe/v2/spiffeid
 # github.com/zeebo/errs v1.4.0
 ## explicit; go 1.12
 github.com/zeebo/errs
-# github.com/zeromicro/go-zero v1.9.0
+# github.com/zeromicro/go-zero v1.9.4
 ## explicit; go 1.21
 github.com/zeromicro/go-zero/core/breaker
 github.com/zeromicro/go-zero/core/codec
@@ -315,6 +320,7 @@ github.com/zeromicro/go-zero/rest/token
 github.com/zeromicro/go-zero/zrpc
 github.com/zeromicro/go-zero/zrpc/internal
 github.com/zeromicro/go-zero/zrpc/internal/auth
+github.com/zeromicro/go-zero/zrpc/internal/balancer/consistenthash
 github.com/zeromicro/go-zero/zrpc/internal/balancer/p2c
 github.com/zeromicro/go-zero/zrpc/internal/clientinterceptors
 github.com/zeromicro/go-zero/zrpc/internal/codes
