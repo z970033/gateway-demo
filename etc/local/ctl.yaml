@@ -11,9 +11,9 @@ Log:
 
 # 健康檢查配置
 DevServer:
-    Enabled: true
-    Port: 8083
-    HealthPath: /ping
+  Enabled: true
+  Port: 8083
+  HealthPath: /ping
 
 # 定義 Gateway 要轉發的 gRPC 服務清單
 Upstreams:
@@ -36,3 +36,20 @@ Upstreams:
       - Method: get
         Path: /getdemoList
         RpcPath: demo_ctl.DemoService/GetDemoList
+
+  # 跑馬燈 gRPC
+  - Name: common-ctl
+    Grpc:
+      Target: "127.0.0.1:8082"
+      Timeout: 600000
+    ProtoSets:
+      - pb/grpc_demo/common_ctl/common_ctl.pb
+
+    Mappings:
+      # 跑馬燈 Service
+      - Method: get
+        Path: /getbase
+        RpcPath: common_ctl.CommonService/GetBase
+      - Method: get
+        Path: /getrecord
+        RpcPath: common_ctl.CommonService/GetRecord
