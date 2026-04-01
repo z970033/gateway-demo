@@ -1,14 +1,14 @@
 
 ë
-+proto/grpc_demo/common_ctl/common_ctl.proto
-common_ctl"
++proto/grpc_demo/record_ctl/record_ctl.proto
+record_ctl"
 GetBaseRequest"=
 GetBaseResponse*
-data (2.common_ctl.RecordDataRdata"ó
+data (2.record_ctl.RecordDataRdata"ó
 
 RecordDataI
-directories (2'.common_ctl.RecordData.DirectoriesEntryRdirectories5
-record_func (2.common_ctl.TreeNodeR
+directories (2'.record_ctl.RecordData.DirectoriesEntryRdirectories5
+record_func (2.record_ctl.TreeNodeR
 recordFunc!
 current_lang (	RcurrentLang
 date (	Rdate
@@ -19,7 +19,7 @@ recordFunc!
 TreeNode
 item (	Ritem
 name (	Rname&
-sub (2.common_ctl.TreeNodeRsub"ò
+sub (2.record_ctl.TreeNodeRsub"ò
 GetRecordRequest
 
 start_date (	R	startDate
@@ -35,9 +35,9 @@ operatorIp
 	target_id
  (RtargetId"B
 GetRecordResponse-
-data (2.common_ctl.GetRecordDataRdata"\
+data (2.record_ctl.GetRecordDataRdata"\
 GetRecordData*
-list (2.common_ctl.RecordItemRlist
+list (2.record_ctl.RecordItemRlist
 total_count (R
 totalCount"Ü
 
@@ -49,19 +49,19 @@ RecordItem
 operator (	Roperator
 operator_ip (	R
 operatorIp=
-content_sub (2.common_ctl.RecordContentSubR
+content_sub (2.record_ctl.RecordContentSubR
 contentSub
 	target_id (	RtargetId"Y
 RecordContentSub
 title (	Rtitle/
-sub (2.common_ctl.RecordContentNodeRsub"≤
+sub (2.record_ctl.RecordContentNodeRsub"≤
 RecordContentNode
 style (	Rstyle
 name (	Rname
 before (	Rbefore
 after (	Rafter
 other (	Rother/
-sub (2.common_ctl.RecordContentNodeRsub2ù
-CommonServiceB
-GetBase.common_ctl.GetBaseRequest.common_ctl.GetBaseResponseH
-	GetRecord.common_ctl.GetRecordRequest.common_ctl.GetRecordResponseBZ./pb/common/ctlbproto3
+sub (2.record_ctl.RecordContentNodeRsub2ù
+RecordServiceB
+GetBase.record_ctl.GetBaseRequest.record_ctl.GetBaseResponseH
+	GetRecord.record_ctl.GetRecordRequest.record_ctl.GetRecordResponseBZ./pb/record/ctlbproto3

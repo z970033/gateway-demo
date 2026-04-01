@@ -38,18 +38,18 @@ Upstreams:
         RpcPath: demo_ctl.DemoService/GetDemoList
 
   # 跑馬燈 gRPC
-  - Name: common-ctl
+  - Name: record-ctl
     Grpc:
       Target: "127.0.0.1:8082"
       Timeout: 600000
     ProtoSets:
-      - pb/grpc_demo/common_ctl/common_ctl.pb
+      - pb/grpc_demo/record_ctl/record_ctl.pb
 
     Mappings:
       # 跑馬燈 Service
       - Method: get
         Path: /getbase
-        RpcPath: common_ctl.CommonService/GetBase
+        RpcPath: record_ctl.RecordService/GetBase
       - Method: get
         Path: /getrecord
-        RpcPath: common_ctl.CommonService/GetRecord
+        RpcPath: record_ctl.RecordService/GetRecord
